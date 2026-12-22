@@ -1,0 +1,26 @@
+/* mercatino, armadio, prima scelta */
+#merc,.oriz #merc{background:#ffe2b0}#armadio,.oriz #armadio{background:#c9b2f2}#inizio,.oriz #inizio{background:var(--cielo)}
+.tenda{flex:none;height:26px;margin:0 -30px 4px;background:repeating-linear-gradient(90deg,var(--rosso) 0 34px,#fff 34px 68px);border:4px solid var(--ink);border-left:0;border-right:0;border-radius:0 0 14px 14px}
+.banco{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:4px 3px 10px}
+.merce{position:relative;border:4px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--ink);overflow:hidden;padding:0 0 8px;display:flex;flex-direction:column;align-items:center;text-align:center;font:800 13px/1.15 Nunito;color:var(--ink);min-width:0}
+.merce .figu{align-self:stretch;height:84px;display:grid;place-items:center;border-bottom:4px solid var(--ink);margin-bottom:6px;overflow:hidden}.merce .figu svg{height:70px;width:auto;max-width:88%}
+.merce b{font:400 15px/1.08 var(--dis);padding:0 5px;margin-bottom:3px}.merce small{font:800 11.5px/1.1 Nunito;opacity:.72;padding:0 4px;margin-bottom:6px}.merce .pz{margin-top:auto;background:var(--giallo);border:3px solid var(--ink);border-radius:11px;padding:2px 10px;font:400 16px/1.2 var(--dis)}.merce .pz .corna{gap:4px}.merce .pz svg{height:17px;width:auto}
+.merce:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.merce.via{opacity:.55;box-shadow:none}.merce.via .pz{background:var(--lime)}.merce.sel{background:var(--giallo);box-shadow:0 0 0 4px var(--rosso)}.merce.nm .figu svg{filter:grayscale(1) opacity(.55)}.merce.nm{background:#efe6ef}
+#merc .top .chip{font-size:15px;white-space:nowrap}#merc .piedi{flex:none;padding-top:8px;justify-content:center}#merc .piedi .btn{max-width:320px}.merca{flex:none;width:auto;min-height:44px;padding:6px 16px 8px}
+.parm{flex:1;min-height:0;display:grid;grid-template-rows:auto auto 1fr;gap:10px}.mostra{position:relative;border:4px solid var(--ink);border-radius:22px;height:min(230px,30vh);display:flex;align-items:flex-end;justify-content:space-between;padding:0 12px;overflow:hidden}.mostra>svg{height:94%;width:auto;margin:0 auto}.mostra .ic{align-self:center;flex:none}.mostra .ic svg{width:24px;height:24px}.mostra>b{position:absolute;left:12px;top:9px;font:400 20px/1 var(--dis);background:#fff;border:3px solid var(--ink);border-radius:11px;padding:4px 10px 5px}
+.sl{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px!important}.sl button{padding-left:4px!important;padding-right:4px!important;font-size:14.5px!important}
+.oriz .parm{grid-template-columns:.72fr 1.28fr;grid-template-rows:auto 1fr;gap:10px 18px}.oriz .mostra{grid-row:1/3;height:auto;min-height:0;margin-bottom:12px}.oriz .mostra>svg{height:auto;max-height:92%;max-width:62%}
+.oriz .banco{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.pinizio{flex:1;min-height:0;display:grid;grid-template-rows:auto 1fr;gap:12px}.anteI{display:grid;gap:9px;padding:12px}.anteI .ritr{height:min(170px,22vh)}.anteI .ritr svg{height:min(158px,20.5vh)}.anteI .dati{display:grid;gap:4px;font-size:14.5px;line-height:1.28}.anteI h3{font-size:22px}
+.oriz .pinizio{grid-template-columns:.9fr 1.1fr;grid-template-rows:1fr}.oriz .anteI{grid-template-rows:minmax(60px,1fr) auto auto;margin-bottom:14px;min-height:0;overflow:auto}.oriz .anteI .ritr{height:auto;min-height:0;position:relative;padding:0}.oriz .anteI .ritr svg{position:absolute;height:95%;bottom:0;left:50%;transform:translateX(-50%)}.oriz .anteI .btn{min-height:50px}.oriz #inizio .roster{grid-template-columns:repeat(7,1fr);gap:7px}#inizio .scroll>p{text-align:center;margin-bottom:10px;font-size:14.5px;line-height:1.25}
+#inizio .am span{letter-spacing:-.02em}
+/* amici ancora da sbloccare: si vedono, col lucchetto */
+.am.no{background:#ddd3e0}.am.no svg{filter:grayscale(1) opacity(.5)}.am.no>svg:last-child{position:absolute;right:4px;top:4px;width:22px;height:22px;margin:0;filter:none;fill:none;stroke:var(--ink);stroke-width:3.6;background:#fff;border:2.5px solid var(--ink);border-radius:50%;padding:2px}.am.no span{color:#6a5b70}
+/* titolo: quattro tasti piccoli */
+#title .tre{grid-template-columns:repeat(4,1fr);gap:8px}#title .tre .btn{font-size:13.5px;padding:8px 3px 9px;min-width:0;line-height:1.02}#title .tre svg{width:27px;height:27px}#title .menu .due2 small{font-size:12px}#title .menu>.btn .due2 small{font-size:14px}
+.oriz #title .menu{width:356px}
+#merc .arm2{display:none}.oriz #merc .arm2{display:inline-flex}.oriz #merc .piedi{display:none}#mcd svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;flex:none}#mcd i{font-style:normal}:not(.oriz)>#view #mcd i{display:none}:not(.oriz)>#view #merc .top h2{font-size:25px}
+.oriz #inizio .roster{grid-template-columns:repeat(auto-fill,minmax(55px,1fr))}
+:not(.oriz)>#view #merc .top h2{font-size:22px}:not(.oriz)>#view #mcd svg{display:none}:not(.oriz)>#view #merc .top .chip{font-size:14px;padding:0 9px}
+:not(.oriz)>#modal .sche .row{gap:7px}:not(.oriz)>#modal .sche .row .btn{font-size:16px;padding-left:6px;padding-right:6px}
+#inizio .am span{font-size:11.5px;letter-spacing:-.03em}.oriz #inizio .am span{font-size:10.8px;letter-spacing:-.04em}:not(.oriz)>#modal .esce .roster .am span{font-size:10px;letter-spacing:-.04em}

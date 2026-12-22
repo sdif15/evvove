@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Evvove! I guai di Giorgia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#2b1a2f">
+<meta name="description" content="Giorgia combina guai per tutta Succivo. Tu e i tuoi amici li riparate.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Evvove!">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/oriz.css">
+<link rel="stylesheet" href="css/mondo.css">
+<link rel="stylesheet" href="css/merc.css">
+</head>
+<body>
+<div id="fondale" aria-hidden="true"></div>
+<div id="app">
+  <main id="view" aria-live="off"></main>
+
+  <section id="stage" hidden aria-label="Livello">
+    <canvas id="scene"></canvas>
+    <header id="hud">
+      <button class="ic" id="bpause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <div id="chaos"><i></i><b>Caos</b></div>
+      <div class="num" id="htime" aria-label="Tempo">0</div>
+      <div id="hscore">0</div><div id="hcombo"></div><div id="heff"></div>
+    </header>
+    <div id="levaS" class="leva"><i class="base"><i></i></i></div>
+    <div id="hint" role="status"></div>
+    <footer id="squad"></footer>
+    <div id="cutin" aria-hidden="true"></div>
+  </section>
+
+  <section id="mini" aria-label="Mini-guaio">
+    <div class="panel"><div class="bar"><b id="verb"></b><em id="fase"></em><span id="tip"></span></div><div id="fuse"><i></i></div><div class="lato"><div class="chi" aria-hidden="true"></div><div id="levaM" class="leva"><i class="base"><i></i></i></div></div><button class="az" id="azM" aria-label="Azione"><b>Azione</b></button>
+      <div class="play"><canvas></canvas><div id="shout"></div><div id="stamp" role="status"></div><div class="neb"></div><div class="testa"></div></div></div>
+  </section>
+  <i id="sonda" style="position:absolute;height:0;width:var(--sr)"></i>
+  <div id="modal" hidden></div>
+  <div id="toast" role="status"></div>
+</div>
+<script src="js/cast.js"></script>
+<script src="js/accessori.js"></script>
+<script src="js/data.js"></script>
+<script src="js/places.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/minis.js"></script>
+<script src="js/minis2.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/arcade.js"></script>
+<script src="js/leva.js"></script>
+<script src="js/tasti.js"></script>
+<script src="js/net.js"></script>
+<script src="js/level.js"></script>
+<script src="js/mondo.js"></script>
+<script src="js/vita.js"></script>
+<script src="js/mercato.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

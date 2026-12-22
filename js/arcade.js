@@ -1,0 +1,23 @@
+// Il pannello che fa giocare un mini-guaio: disegna, ascolta il dito, mostra miccia e timbro finale.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pausa = ms => new Promise(r => setTimeout(r, ms)), scegli = a => a[Math.floor(Math.random() * a.length)];
+
+const Arcade = (() => {
+  let S = null, raf = 0, last = 0, done = null, cv, g, frozen = false, box, scale = 1, stop = null;
+  const seen = {};
+  const size = () => { const d = Math.min(3, (window.devicePixelRatio || 1) * Math.max(1, (window.FIT && FIT.k) || 1)), w = cv.offsetWidth || cv.getBoundingClientRect().width; cv.width = Math.round(w * d); cv.height = Math.round(w * Mini.H / Mini.W * d); scale = cv.width / Mini.W; };
+  const xy = e => { const r = cv.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (box.classList.contains('fx-capovolto')) { x = 1 - x; y = 1 - y; } return [x * Mini.W, y * Mini.H]; };
+  const paint = () => { g.setTransform(scale, 0, 0, scale, 0, 0); g.clearRect(0, 0, Mini.W, Mini.H); S.paint(g); Tasti.disegna(S, g); };
+  const loop = t => { raf = requestAnimationFrame(loop); const dt = Math.max(0, Math.min(.05, (t - last) / 1000 || 0)); last = t; if (!S || frozen) return; if (S.go) { Tasti.frame(S, dt); if (S) S.tick(dt); } if (!S) return; paint(); const f = $('#fuse i'); if (!S.D.hide) f.style.transform = `scaleX(${Math.max(0, 1 - S.t / S.T)})`; box.classList.toggle('hurry', !S.D.hide && !S.done && S.T - S.t < 1.6); if (S.done && !S.shown) finish(); };
+  const finish = async () => { S.shown = 1; const ok = S.done > 0, me = S; Arcade.fatto && Arcade.fatto(S.id, ok); const left = S.D.survive ? .5 : Math.max(0, 1 - S.t / S.T); Sound.play(ok ? 'win' : 'lose'); Sound.vibra(ok ? 25 : [60, 40, 60]); const st = $('#stamp'); st.textContent = ok ? scegli(['Riparato!', 'Sistemato!', 'Come nuovo!', 'Grande!']) : 'Evvove!'; st.className = ok ? 'ok on' : 'ko on'; await pausa(me.fast ? 620 : 780); if (S !== me) return; close(); done({ ok, left }); };
+  const close = () => { cancelAnimationFrame(raf); raf = 0; box.classList.remove('on', 'hurry'); S = null; Sound.duck(0); Leva.fine(); Tasti.zitto(); };
+  const init = () => { box = $('#mini'); cv = $('#mini canvas'); g = cv.getContext('2d'); let id = null;
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!S || id !== null) return; id = e.pointerId; try { cv.setPointerCapture(id); } catch (x) {} if (S.go) S.touch('down', ...xy(e)); });
+    cv.addEventListener('pointermove', e => { if (S && e.pointerId === id && S.go) (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(q => S && S.touch('move', ...xy(q))); });
+    const up = e => { if (e.pointerId === id) { id = null; if (S && S.go) S.touch('up', ...xy(e)); } }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+    addEventListener('resize', () => { if (S) { size(); paint(); } }); };
+  /* fx = elenco di dispetti attivi */
+  const play = (id, o = {}) => new Promise(res => { done = res; if (S) close(); const D = Mini.G[id]; const leva = Leva.attiva() && FIT.o; if (leva) Tasti.accendi(true, 'leva'); S = Mini.make(id, { ...o, slow: (o.slow || 1) * (Tasti.on && !o.pari ? 1.14 : 1), snd: (k, a) => Sound.play(k, a) }); S.fast = o.fast; box.className = 'on ' + (o.fx || []).map(f => 'fx-' + f).join(' '); if (o.top) box.classList.add('withhud'); $('#fase').textContent = o.fase || ''; $('#stamp').className = ''; $('#verb').textContent = D.verb; const tip = Tasti.tip(id); $('#tip').textContent = tip; $('.chi', box).innerHTML = Cast.svg(o.chi || 'giorgia', { mood: o.chi ? 'grin' : 'panic', pose: o.chi ? 'hips' : 'up' }); $('#fuse').style.visibility = D.hide ? 'hidden' : ''; $('#fuse i').style.transform = 'scaleX(1)'; const v = $('#shout'); v.innerHTML = `<b>${esc(D.verb)}</b><span>${esc(tip)}</span>`; v.className = ''; void v.offsetWidth; v.className = 'go'; Sound.play('whoosh'); Sound.duck(1); size(); paint(); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); const me = S, first = !seen[id]; seen[id] = 1; setTimeout(() => { if (S === me) { S.go = 1; } }, first && !o.fast ? 1050 : 700); });
+  return { init, play, close: () => { if (S) { close(); done({ ok: false, left: 0, stop: 1 }); } }, freeze: v => { frozen = v; last = performance.now(); }, get state() { return S; } };
+})();
